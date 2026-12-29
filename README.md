@@ -43,3 +43,10 @@ The GPA is the credit-weighted average of the points, and the average grade is t
 - `getline` plus `stoi` / `stod` with the `used` position is a reliable way to validate numeric input; `cin >>` alone leaves bad input in the buffer and breaks the next read.
 - A `struct` with a `vector` of it keeps related data together, and passing it as `const Course &` avoids copying.
 - A weighted average is not the same as a plain average: credit hours change the result.
+
+## Interview question
+
+**Why is the average of per-course averages wrong here?**
+
+Because courses carry different credit hours. A 90 in a 3-credit course and a 70 in a 1-credit course average to 80 only if you weight by credits; averaging the two grades gives 80 by coincidence here and the wrong number as soon as the credits differ from this example. The weighted average is sum(grade x credits) / sum(credits).
+

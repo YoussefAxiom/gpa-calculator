@@ -11,3 +11,4 @@ build/
 *.p12
 *.pfx
 secrets.json
+!.env.example
